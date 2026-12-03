@@ -129,7 +129,7 @@ The SQLite database (network_history.db) is created in the project root when the
 
 ## Requirements
 
-- Python version compatible with the pinned packages in requirements.txt.
+- Python 3.10–3.12 (compatible with the pinned packages in `requirements.txt`).
 - pip.
 - Node.js 18 or newer for JavaScript tests.
 - A modern browser.
@@ -201,7 +201,19 @@ The API is available at:
 
 ### 5. Open the frontend
 
-For local frontend development, serve index.html from the repository root with VS Code Live Server or another static HTTP server. Keep the API running in the other terminal.
+For local frontend development, serve `index.html` from the repository root with VS Code Live Server or Python's built-in HTTP server (keep the API running in another terminal):
+
+~~~bash
+# macOS / Linux
+python3 -m http.server 5500
+~~~
+
+~~~powershell
+# Windows
+python -m http.server 5500
+~~~
+
+Then open `http://127.0.0.1:5500` in your browser.
 
 By default, the frontend uses:
 
@@ -209,7 +221,14 @@ By default, the frontend uses:
 http://127.0.0.1:8000/api
 ~~~
 
-If the API is hosted elsewhere, define window.API_BASE before js/script.js is loaded. Do not open the page using a file:// URL; use a local HTTP server. Geolocation permission requires a secure context (normally HTTPS or localhost).
+If the API is hosted elsewhere, define `window.API_BASE` before `js/script.js` is loaded. Do not open the page using a `file://` URL; use a local HTTP server. Geolocation permission requires a secure context (normally HTTPS or `localhost`).
+
+### Troubleshooting
+
+- **Port 8000 already in use**: Start `uvicorn` on a different port (e.g., `python -m uvicorn backend.main:app --reload --port 8001`) and update `window.API_BASE` if needed.
+- **PowerShell script execution disabled (Windows)**: Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` or invoke `.\\.venv\\Scripts\\python.exe` directly without activating.
+- **`venv` or `pip` missing on Linux**: Install the system package for your Python version (e.g., `sudo apt install python3-venv python3-pip` on Debian/Ubuntu).
+- **Missing or failing dependencies (e.g., PyTorch)**: Upgrade `pip` first (`python -m pip install --upgrade pip`), verify you are on a supported Python 3.10–3.12 version, and check the official PyTorch wheel index for your OS/architecture.
 
 ## API reference
 
